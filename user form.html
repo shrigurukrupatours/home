@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+header{
+  background:linear-gradient(to right,#ef4222,#fca400);
+  color:white;
+  padding:60px;
+  text-align:center;
+}
+
+form{
+  max-width:600px;
+  margin:40px auto;
+  background:white;
+  padding:30px;
+  border-radius:12px;
+  box-shadow:0 4px 8px rgba(0,0,0,0.1);
+}
+
+label{
+  font-family:Trebuchet MS;
+  font-weight:bold;
+  margin-bottom:5px;
+  display:block;
+}
+
+input,select,textarea{
+  width:100%;
+  padding:10px;
+  margin-bottom:15px;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+button{
+  background:#f36f21;
+  color:white;
+  padding:12px;
+  border:none;
+  border-radius:6px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#faaf19;
+}
+
+footer{
+  background:linear-gradient(to right,#ef4222,#fca400);
+  color:white;
+  text-align:center;
+  padding:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="https://i.postimg.cc/nLy46sxG/logo3.png"
+style="position:absolute;top:10px;left:50px;width:180px;border-radius:20px;">
+<h1 style="font-family:Trebuchet MS;">SHRI GURUKRUPA TOURS & TRAVELS</h1><br>
+<h1 style="font-family:Trebuchet MS;">Book Your Trip</h1><br>
+<h2 style="font-family:Trebuchet MS;"> " Making Every Journey Simple & Special ! "</h2>
+</header>
+
+<form id="bookingForm">
+<label>Full Name *</label>
+<input type="text" name="name" placeholder="Enter Your Full Name" required>
+
+<label>Email *</label>
+<input type="email" name="email" placeholder="Enter Your Email I'd" required>
+
+<label>Contact Number *</label>
+<input type="tel" name="contact" placeholder="Enter Your Contact Number" required>
+
+<label>Select Package</label>
+<select name="package" required>
+<option value="">--Choose Your Package--</option>
+<option>Kedarnath (Chardham Incl.)</option>
+<option>Kashmir Leh Ladakh</option>
+<option>Rajasthan</option>
+<option>Kerala Kanyakumari</option>
+<option>Darjeeling Sikkim</option>
+<option>Dubai Abu Dhabi</option>
+<option>Thailand</option>
+</select>
+
+<label>Travel Date</label>
+<input type="date" name="date" placeholder="Enter Your Travelling Date" required>
+
+<label>Booking Date</label>
+<input type="date" name="booking_date" id="booking_date" readonly>
+
+<label>Number of People *</label>
+<input type="number" name="people" min="1" placeholder="Number of Peoples" required>
+
+<label>Additional Notes</label>
+<textarea name="notes" placeholder="Give Your Suggestion/ Any Note"></textarea>
+
+<button type="submit">Submit Booking</button>
+
+<a href="index.html">
+<button type="button">Back To Home</button>
+</a>
+</form>
+
+<footer id="contact">
+<table cellspacing="50" style="margin-left:320px">
+  <tr>
+    <td><img src="https://i.postimg.cc/nLy46sxG/logo3.png" style="width:150px; border-radius:20px;"></td>
+    <td>
+      <h3 align="left">Office Address:</h3>
+      <h4 align="left" style="color:#d3d3d3;">Opp. Post Office,10th Lane Rajarampuri,<br>Kolhapur.416008</h4>
+    </td>
+    <td>
+      <h3 align="left" >Contact Us:</h3>
+      <h4 align="left" style="color:#d3d3d3;">Contact No.:9146190990<br>Mail:shrigurukrupatours@gmail.com</h4>
+    </td>
+  </tr>
+
+</table>
+<h4 align="center" style="color:#d3d3d3;">&copy; 2026 Shri Gurukrupa Tours & Travels | All rights reserved.</h4>
+
+</footer>
+
+<script>
+document.getElementById("booking_date").value =
+  new Date().toISOString().split("T")[0];
+
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  fetch("https://sheetdb.io/api/v1/omlma7l8iywil", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      data: {
+        name: this.name.value,
+        email: this.email.value,
+        contact: this.contact.value,
+        package: this.package.value,
+        date: this.date.value,
+	booking_date: this.booking_date.value,
+        people: this.people.value,
+        notes: this.notes.value
+        
+      }
+    })
+  })
+  .then(res => res.json())
+  .then(() => {
+    window.location.href = "thanks.html";
+  })
+  .catch(err => {
+    alert("Submission failed!");
+    console.error(err);
+  });
+});
+</script>
+
+</body>
+</html>
